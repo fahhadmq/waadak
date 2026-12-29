@@ -1,5 +1,5 @@
 // Set this to the confirmed Saudi 15 Ramadan date before launch.
-const const REVIEW_UNLOCK_AT = '2026-12-28T00:00:00+03:00';';
+const REVIEW_UNLOCK_AT = '2026-12-28T00:00:00+03:00';
 const $ = (id) => document.getElementById(id);
 const views = ['homeView','savedView','reviewView','loadingView','errorView'];
 function show(id){views.forEach(v=>$(v).classList.toggle('hidden',v!==id));}
