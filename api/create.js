@@ -1,3 +1,4 @@
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -16,24 +17,29 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: "Database configuration missing" });
   }
 
-  const id = crypto.randomUUID();
+  try {
+    const id = crypto.randomUUID();
 
-  const response = await fetch(`${supabaseUrl}/rest/v1/promises`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      apikey: supabaseKey,
-      : `Bearer ${supabaseKey}`,
-      Prefer: "return=representation"
-    },
-    body: JSON.stringify({ id, goal: goal.trim() })
-  });
+    const response = await fetch(`${supabaseUrl}/rest/v1/promises`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: supabaseKey,
+        Prefer: "return=representation"
+      },
+      body: JSON.stringify({ id, goal: goal.trim() })
+    });
 
-  const data = await response.json();
+    const data = await response.json();
 
-  if (!response.ok) {
-    return res.status(500).json({ error: "تعذر حفظ الوعد" });
+    if (!response.ok) {
+      console.error("Supabase error:", data);
+      return res.status(500).json({ error: "تعذر حفظ الوعد" });
+    }
+
+    return res.status(200).json({ id: data[0].id });
+  } catch (error) {
+    console.error("Create error:", error);
+    return res.status(500).json({ error: "تعذر الاتصال بقاعدة البيانات" });
   }
-
-  return res.status(200).json({ id: data[0].id });
 }
